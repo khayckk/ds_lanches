@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lanchonete DS</title>
-</head>
-<body>
+
+    <!-- 1º: Primeiro carregamos a lista de produtos (MUDE PARA O NOME REAL DO SEU ARQUIVO) -->
+    <script src="C:\Users\aluno\Documents\khayck\ds_lanches\src\model\catalogoModel.js" defer></script>
+
+    <!-- 2º: Depois carregamos a lógica que vai usar essa lista -->
+    <script src="app.js" defer></script>
+  </head>
+  <body>
     <button onclick="filtrar('sanduiches')">Sanduíches</button>
     <button onclick="filtrar('bebidas')">Bebidas</button>
     <button onclick="filtrar('sobremesas')">Sobremesas</button>
 
-    <div id="vitrine">
-
-    </div>
-</body>
+    <div id="vitrine"></div>
+  </body>
 </html>

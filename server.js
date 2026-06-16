@@ -1,11 +1,29 @@
-const express = require('express');
-const cors = require('cors');
-const {listarItens} = require ('./src/controller/catalogoController')
 
+const {listarItens} = require ('./src/controller/catalogoController')
+const express = require('express');
 const app = express();
 const porta = 8080;
 
-app.use(cors())
+//O express precisa disso para conseguir usar o "app"
 app.use(express.json())
+//array de objetos
+let cardapio =[
+{id: 1, nome: "x-salada", preco:15.00}
+];
+//criação da rota POST
+app.post('/novo-lanche',(req,res) => {
+//"carteiro" body traz a JSON enviado
+const novoItem = req.body;
+cardapio.push(novoItem);
 
-app.get('/api/catalogo', listarItens)
+console.log("Cardapio atualizado: ",cardapio);
+
+res.status(201).json({
+mensagem: "Lanche cadastrado com sucesso!",
+itemCadastrado: novoItem
+});
+})
+
+app.listen(porta, () =>{
+console.log(`servidor rodando na porta ${porta}`)
+})
